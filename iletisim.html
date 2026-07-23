@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rino — iletişim</title>
+<link rel="icon" href="rino-logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #060911; --panel: #0d1520; --border: #1c2c40; --border-soft:#131f2e;
+    --text:#eef4fa; --text-muted:#8497ad; --text-dim:#4a5b70;
+    --ice:#5fd4ec; --ice-deep:#2f8fc9; --ice-soft: rgba(95,212,236,0.12); --glow: rgba(95,212,236,0.3);
+    --font-display:'Sora', sans-serif; --font-body:'Inter', sans-serif; --font-mono:'JetBrains Mono', monospace;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ background: var(--bg); color: var(--text); font-family: var(--font-body); line-height:1.55; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; width:100%; }
+
+  header{ position:sticky; top:0; z-index:50; backdrop-filter: blur(14px); background: rgba(6,9,17,0.8); border-bottom:1px solid var(--border-soft); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 32px; max-width:1180px; margin:0 auto; }
+  .brand{ display:flex; align-items:center; gap:11px; }
+  .brand img{ width:32px; height:32px; object-fit:contain; filter: drop-shadow(0 0 6px var(--glow)); }
+  .brand span{ font-family: var(--font-display); font-weight:700; font-size:1.15rem; }
+  .nav-link{ font-family: var(--font-mono); font-size:0.8rem; color: var(--text-muted); transition: color .2s ease; }
+  .nav-link:hover{ color: var(--ice); }
+
+  main{ flex:1; display:flex; align-items:center; padding: 56px 0; }
+
+  .contact-grid{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap:52px; align-items:start; width:100%; }
+  @media (max-width:820px){ .contact-grid{ grid-template-columns:1fr; gap:32px; } }
+
+  .contact-intro .eyebrow{
+    font-family: var(--font-mono); font-size:0.76rem; letter-spacing:0.14em; text-transform:uppercase;
+    color: var(--ice); display:flex; align-items:center; gap:10px; margin-bottom:20px;
+  }
+  .contact-intro .eyebrow::before{ content:""; width:20px; height:1px; background: var(--ice-deep); }
+  .contact-intro h1{ font-family: var(--font-display); font-weight:700; font-size: clamp(1.9rem, 3.6vw, 2.5rem); line-height:1.15; margin-bottom:16px; }
+  .contact-intro p{ color: var(--text-muted); font-size:0.98rem; max-width:42ch; }
+
+  form{
+    background: var(--panel); border:1px solid var(--border);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+    padding: 34px; display:flex; flex-direction:column; gap:20px;
+  }
+
+  .field label{
+    display:block; font-family: var(--font-mono); font-size:0.72rem; letter-spacing:0.06em;
+    text-transform:uppercase; color: var(--text-dim); margin-bottom:8px;
+  }
+  .field input, .field textarea{
+    width:100%; background: #0a1119; border:1px solid var(--border); color: var(--text);
+    font-family: var(--font-body); font-size:0.95rem; padding: 12px 14px;
+    clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%, 0 6px);
+    outline:none; transition: border-color .2s ease; resize: vertical;
+  }
+  .field input:focus, .field textarea:focus{ border-color: var(--ice-deep); }
+  .field textarea{ min-height: 130px; }
+
+  .submit-btn{
+    align-self:flex-start; font-family: var(--font-body); font-weight:600; font-size:0.94rem;
+    background: var(--ice); color:#04141a; border:none; padding: 13px 26px; cursor:pointer;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: transform .15s ease, background .2s ease;
+  }
+  .submit-btn:hover{ transform: translateY(-1px); background:#7fe0f4; }
+
+  .form-note{ font-family: var(--font-mono); font-size:0.72rem; color: var(--text-dim); }
+
+  footer{ border-top:1px solid var(--border-soft); padding:28px 0; }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:0.85rem; color: var(--text-muted); }
+  .footer-row a:hover{ color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="rino-logo.png" alt="rino logo"><span>rino</span></a>
+    <a class="nav-link" href="index.html">← Uygulamalara dön</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="contact-grid">
+    <div class="contact-intro">
+      <div class="eyebrow">iletişim</div>
+      <h1>Bir fikriniz mi var, yoksa bir sorun mu bildireceksiniz?</h1>
+      <p>Formu doldurup gönderin — mesajınız, e-posta uygulamanızda hazır şekilde açılacak. Sunucuya hiçbir şey kaydedilmez.</p>
+    </div>
+
+    <form id="contactForm">
+      <div class="field">
+        <label for="name">Ad soyad</label>
+        <input type="text" id="name" required>
+      </div>
+      <div class="field">
+        <label for="email">E-posta</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="field">
+        <label for="message">Mesaj</label>
+        <textarea id="message" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Gönder →</button>
+      <div class="form-note">Gönder'e bastığınızda varsayılan e-posta uygulamanız açılır, mesaj orada hazır bekler.</div>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 rino</span>
+    <a href="https://github.com/Rino-06" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    const subject = encodeURIComponent('rino iletişim formu — ' + name);
+    const body = encodeURIComponent(message + '\n\n—\n' + name + '\n' + email);
+    window.location.href = 'mailto:merhaba@rino.tr?subject=' + subject + '&body=' + body;
+  });
+</script>
+
+</body>
+</html>
