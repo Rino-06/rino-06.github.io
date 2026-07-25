@@ -11,8 +11,9 @@
   }
   function updateThemeLabel(){
     if(!themeToggle) return;
-    var label = themeToggle.querySelector('.theme-label');
-    if(label) label.textContent = currentTheme() === 'light' ? 'Koyu mod' : 'Açık mod';
+    var label = currentTheme() === 'light' ? 'Koyu moda geç' : 'Açık moda geç';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
   }
   updateThemeLabel();
   if(themeToggle){
@@ -87,21 +88,38 @@
 
   /* ---- contact form ---- */
   var form = document.getElementById('contactForm');
-  if(form){
-    var note = document.getElementById('formNote');
-    var submitBtn = form.querySelector('.submit-btn');
-    var defaultNote = note ? note.textContent : '';
-    var defaultBtnText = submitBtn ? submitBtn.textContent : '';
+  var contactGrid = document.getElementById('contactGrid');
+  var contactResult = document.getElementById('contactResult');
+  var resultTitle = document.getElementById('resultTitle');
+  var resultText = document.getElementById('resultText');
+  var resultRetry = document.getElementById('resultRetry');
 
-    if(window.location.search.indexOf('sent=1') !== -1 && note){
-      note.textContent = 'Mesajınız gönderildi, teşekkürler!';
-      note.classList.add('form-note-success');
+  function showContactResult(success){
+    if(!contactResult) return;
+    if(contactGrid) contactGrid.hidden = true;
+    contactResult.hidden = false;
+    contactResult.classList.remove('success', 'error');
+    contactResult.classList.add(success ? 'success' : 'error');
+    if(resultTitle) resultTitle.textContent = success ? 'Mesajınız iletildi' : 'Mesajınız gönderilemedi';
+    if(resultText){
+      resultText.textContent = success
+        ? 'Teşekkürler! En kısa sürede size dönüş yapacağız.'
+        : 'Bir sorun oluştu. Lütfen tekrar deneyin ya da merhaba@rino.tr adresine doğrudan yazın.';
     }
+    if(resultRetry) resultRetry.hidden = success;
+  }
+
+  if(window.location.search.indexOf('sent=1') !== -1){
+    showContactResult(true);
+  }
+
+  if(form){
+    var submitBtn = form.querySelector('.submit-btn');
+    var defaultBtnText = submitBtn ? submitBtn.textContent : '';
 
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Gönderiliyor…'; }
-      if(note){ note.classList.remove('form-note-success', 'form-note-error'); note.textContent = defaultNote; }
 
       fetch('https://formsubmit.co/ajax/merhaba@rino.tr', {
         method: 'POST',
@@ -114,13 +132,8 @@
         })
       })
         .then(function(res){ if(!res.ok) throw new Error('request failed'); return res.json(); })
-        .then(function(){
-          form.reset();
-          if(note){ note.textContent = 'Mesajınız gönderildi, teşekkürler!'; note.classList.add('form-note-success'); }
-        })
-        .catch(function(){
-          if(note){ note.textContent = 'Bir sorun oluştu. merhaba@rino.tr adresine doğrudan da yazabilirsiniz.'; note.classList.add('form-note-error'); }
-        })
+        .then(function(){ form.reset(); showContactResult(true); })
+        .catch(function(){ showContactResult(false); })
         .finally(function(){
           if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = defaultBtnText; }
         });
