@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  (function(){
+    var stored = localStorage.getItem('rino-theme');
+    var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
 <title>rino — uygulamalar</title>
 <meta name="description" content="rino, cihazınızdan çıkmayan verilerle çalışan küçük uygulamaların toplandığı panel.">
 <link rel="icon" href="rino-logo.png" type="image/png">
@@ -41,17 +48,20 @@
         <span class="nav-text sidebar-text">İletişim</span>
       </a>
 
-      <div class="nav-divider"></div>
-
-      <div class="nav-label sidebar-text">Kaynaklar</div>
-      <a href="https://github.com/Rino-06" target="_blank" rel="noopener" class="nav-link">
-        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></span>
-        <span class="nav-text sidebar-text">GitHub</span>
-        <svg class="nav-external sidebar-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-      </a>
     </nav>
 
     <div class="sidebar-bottom">
+      <a href="https://github.com/Rino-06" target="_blank" rel="noopener" class="sidebar-action">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></span>
+        <span class="sidebar-text">GitHub</span>
+      </a>
+      <button type="button" class="sidebar-action" id="themeToggle" aria-label="Açık/koyu mod değiştir">
+        <span class="nav-icon">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </span>
+        <span class="sidebar-text theme-label">Açık mod</span>
+      </button>
       <div class="status-pill"><span class="led"></span><span class="sidebar-text">1 çevrimiçi bileşen</span></div>
     </div>
   </aside>
@@ -80,19 +90,10 @@
         <section class="section">
           <div class="modules" id="moduleGrid">
 
-            <a class="module" data-name="watttrack" href="https://hasdemirfatih.github.io/WattTrack" target="_blank" rel="noopener">
+            <a class="module" data-name="watttrack" href="https://rino.tr/WattTrack/" target="_blank" rel="noopener">
               <div class="preview">
                 <div class="chrome"><i></i><i></i><i></i></div>
-                <div class="preview-ui">
-                  <div class="stat-row">
-                    <div class="stat"><div class="n">₺1.240</div><div class="l">TOPLAM</div></div>
-                    <div class="stat"><div class="n">6.240</div><div class="l">KM</div></div>
-                  </div>
-                  <svg viewBox="0 0 200 40" preserveAspectRatio="none">
-                    <polyline points="0,32 25,26 50,28 75,14 100,18 125,8 150,12 175,4 200,6" fill="none" stroke="#5fd4ec" stroke-width="2"/>
-                    <polyline points="0,32 25,26 50,28 75,14 100,18 125,8 150,12 175,4 200,6 200,40 0,40" fill="rgba(95,212,236,0.08)" stroke="none"/>
-                  </svg>
-                </div>
+                <img class="shot" src="watttrack-preview.png" alt="WattTrack uygulamasının panel görünümü" loading="lazy">
               </div>
               <div class="module-info">
                 <span class="status"><span class="led"></span>Çevrimiçi</span>
@@ -114,10 +115,7 @@
       <footer>
         <div class="footer-row">
           <span>© 2026 rino</span>
-          <div style="display:flex; gap:20px;">
-            <a href="https://github.com/Rino-06" target="_blank" rel="noopener">GitHub</a>
-            <a href="iletisim.html">İletişim</a>
-          </div>
+          <a href="iletisim.html">İletişim</a>
         </div>
       </footer>
     </main>

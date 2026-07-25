@@ -3,6 +3,27 @@
   var overlay = document.getElementById('sidebarOverlay');
   var toggleBtn = document.getElementById('sidebarToggle');
   var mobileBtn = document.getElementById('mobileMenuBtn');
+  var themeToggle = document.getElementById('themeToggle');
+
+  /* ---- theme (light/dark) ---- */
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function updateThemeLabel(){
+    if(!themeToggle) return;
+    var label = themeToggle.querySelector('.theme-label');
+    if(label) label.textContent = currentTheme() === 'light' ? 'Koyu mod' : 'Açık mod';
+  }
+  updateThemeLabel();
+  if(themeToggle){
+    themeToggle.addEventListener('click', function(){
+      var next = currentTheme() === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('rino-theme', next);
+      updateThemeLabel();
+      if(typeof window.__rinoUpdateAccent === 'function') window.__rinoUpdateAccent();
+    });
+  }
 
   /* ---- desktop collapse ---- */
   if(sidebar && localStorage.getItem('rino-sidebar-collapsed') === '1'){
@@ -67,14 +88,42 @@
   /* ---- contact form ---- */
   var form = document.getElementById('contactForm');
   if(form){
+    var note = document.getElementById('formNote');
+    var submitBtn = form.querySelector('.submit-btn');
+    var defaultNote = note ? note.textContent : '';
+    var defaultBtnText = submitBtn ? submitBtn.textContent : '';
+
+    if(window.location.search.indexOf('sent=1') !== -1 && note){
+      note.textContent = 'Mesajınız gönderildi, teşekkürler!';
+      note.classList.add('form-note-success');
+    }
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
-      var name = document.getElementById('name').value;
-      var email = document.getElementById('email').value;
-      var message = document.getElementById('message').value;
-      var subject = encodeURIComponent('rino iletişim formu — ' + name);
-      var body = encodeURIComponent(message + '\n\n—\n' + name + '\n' + email);
-      window.location.href = 'mailto:merhaba@rino.tr?subject=' + subject + '&body=' + body;
+      if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Gönderiliyor…'; }
+      if(note){ note.classList.remove('form-note-success', 'form-note-error'); note.textContent = defaultNote; }
+
+      fetch('https://formsubmit.co/ajax/merhaba@rino.tr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          message: document.getElementById('message').value,
+          _subject: 'rino.tr iletişim formu'
+        })
+      })
+        .then(function(res){ if(!res.ok) throw new Error('request failed'); return res.json(); })
+        .then(function(){
+          form.reset();
+          if(note){ note.textContent = 'Mesajınız gönderildi, teşekkürler!'; note.classList.add('form-note-success'); }
+        })
+        .catch(function(){
+          if(note){ note.textContent = 'Bir sorun oluştu. merhaba@rino.tr adresine doğrudan da yazabilirsiniz.'; note.classList.add('form-note-error'); }
+        })
+        .finally(function(){
+          if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = defaultBtnText; }
+        });
     });
   }
 
@@ -85,6 +134,14 @@
     var ctx = canvas.getContext('2d');
     var w, h, points;
     var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var accentRGB = '95,212,236';
+
+    function updateAccent(){
+      var v = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+      if(v) accentRGB = v;
+    }
+    updateAccent();
+    window.__rinoUpdateAccent = updateAccent;
 
     function resize(){
       w = canvas.width = window.innerWidth;
@@ -116,7 +173,7 @@
           var dist = Math.sqrt(dx*dx + dy*dy);
           if(dist < maxDist){
             var alpha = (1 - dist / maxDist) * 0.16;
-            ctx.strokeStyle = 'rgba(95,212,236,' + alpha + ')';
+            ctx.strokeStyle = 'rgba(' + accentRGB + ',' + alpha + ')';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(points[i].x, points[i].y);
@@ -126,7 +183,7 @@
         }
       }
       for(var i = 0; i < points.length; i++){
-        ctx.fillStyle = 'rgba(95,212,236,0.5)';
+        ctx.fillStyle = 'rgba(' + accentRGB + ',0.5)';
         ctx.beginPath();
         ctx.arc(points[i].x, points[i].y, 1.4, 0, Math.PI * 2);
         ctx.fill();
