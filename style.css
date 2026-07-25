@@ -283,7 +283,8 @@ button{ font:inherit; }
 .contact-result.error .icon-error{ display:block; }
 .contact-result h2{ font-family: var(--font-sans); font-weight:700; font-size:1.25rem; }
 .contact-result p{ color: var(--text-secondary); font-size:0.92rem; }
-.contact-result .submit-btn{ margin-top:6px; display:inline-block; }
+.contact-result .result-actions{ display:flex; gap:10px; margin-top:6px; flex-wrap:wrap; justify-content:center; }
+.contact-result .submit-btn{ display:inline-block; text-align:center; }
 
 form{
   background: var(--surface-1); border:1px solid var(--border); border-radius: var(--radius-lg);

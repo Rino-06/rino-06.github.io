@@ -92,6 +92,7 @@
   var contactResult = document.getElementById('contactResult');
   var resultTitle = document.getElementById('resultTitle');
   var resultText = document.getElementById('resultText');
+  var resultHome = document.getElementById('resultHome');
   var resultRetry = document.getElementById('resultRetry');
 
   function showContactResult(success){
@@ -104,8 +105,9 @@
     if(resultText){
       resultText.textContent = success
         ? 'Teşekkürler! En kısa sürede size dönüş yapacağız.'
-        : 'Bir sorun oluştu. Lütfen tekrar deneyin ya da merhaba@rino.tr adresine doğrudan yazın.';
+        : 'Bir sorun oluştu. Lütfen tekrar deneyin.';
     }
+    if(resultHome) resultHome.hidden = !success;
     if(resultRetry) resultRetry.hidden = success;
   }
 
@@ -121,7 +123,7 @@
       e.preventDefault();
       if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Gönderiliyor…'; }
 
-      fetch('https://formsubmit.co/ajax/merhaba@rino.tr', {
+      fetch('https://formsubmit.co/ajax/hasdemirfatih@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
