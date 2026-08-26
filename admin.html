@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<script>
+  (function(){
+    var stored = localStorage.getItem('rino-theme');
+    var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>rino admin — WattTrack</title>
+<link rel="icon" href="rino-logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #060911; --surface-1: #0d1520; --surface-2: #101b29; --surface-3: #16233a;
+  --border: #1c2c40; --border-soft: #131f2e; --text: #eef4fa; --text-secondary: #8497ad;
+  --text-tertiary: #4a5b70; --accent: #5fd4ec; --accent-deep: #2f8fc9;
+  --accent-soft: rgba(95, 212, 236, 0.12); --live: #4ade80; --bad: #f87171;
+  --field-bg: #0a1119; --font-sans: 'Geist', 'Inter', sans-serif; --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+  --radius: 10px; --radius-lg: 14px;
+}
+:root[data-theme="light"]{
+  --bg: #f3f7fa; --surface-1: #ffffff; --surface-2: #eef3f7; --surface-3: #e3ecf2;
+  --border: #d8e2ea; --border-soft: #e6edf2; --text: #0b1520; --text-secondary: #4d6072;
+  --text-tertiary: #8497ad; --accent: #2f8fc9; --accent-deep: #1f7bb3;
+  --accent-soft: rgba(47, 143, 201, 0.1); --live: #16a34a; --bad: #dc2626; --field-bg: #f4f8fb;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ min-height:100%; }
+body{
+  background: var(--bg); color: var(--text); font-family: var(--font-sans);
+  line-height:1.5; -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column; align-items:center; padding:40px 16px 80px;
+}
+a{ color: var(--accent); }
+.topline{
+  width:100%; max-width:720px; display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:28px; font-family: var(--font-mono); font-size:0.8rem; color: var(--text-tertiary);
+}
+.topline a{ color: var(--text-tertiary); text-decoration:none; }
+.topline a:hover{ color: var(--text); }
+.card{
+  width:100%; max-width:720px; background: var(--surface-1); border:1px solid var(--border);
+  border-radius: var(--radius-lg); padding:28px;
+}
+h1{ font-size:1.15rem; margin-bottom:4px; }
+.sub{ color: var(--text-secondary); font-size:0.85rem; margin-bottom:22px; }
+label{ display:block; font-size:0.78rem; color: var(--text-secondary); margin:14px 0 6px; }
+input[type="email"], input[type="password"]{
+  width:100%; padding:10px 12px; background: var(--field-bg); border:1px solid var(--border);
+  border-radius: var(--radius); color: var(--text); font:inherit; font-size:0.9rem;
+}
+input:focus{ outline:none; border-color: var(--accent); }
+button{ font:inherit; cursor:pointer; }
+.btn{
+  margin-top:20px; width:100%; padding:11px 14px; border-radius: var(--radius); border:1px solid var(--accent-deep);
+  background: var(--accent-soft); color: var(--accent); font-weight:600; font-size:0.9rem; transition: background .15s ease;
+}
+.btn:hover{ background: rgba(95,212,236,0.2); }
+.btn:disabled{ opacity:0.5; cursor:not-allowed; }
+.btn-ghost{
+  background:none; border:1px solid var(--border); color: var(--text-secondary); font-weight:500;
+  padding:8px 12px; border-radius: var(--radius); font-size:0.8rem;
+}
+.btn-ghost:hover{ color: var(--text); border-color: var(--text-tertiary); }
+.err{ margin-top:14px; font-size:0.82rem; color: var(--bad); display:none; }
+.err.show{ display:block; }
+.hidden{ display:none !important; }
+
+.dash-head{ display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:22px; gap:12px; }
+.tiles{ display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:26px; }
+.tile{ background: var(--surface-2); border:1px solid var(--border-soft); border-radius: var(--radius); padding:14px 16px; }
+.tile .n{ font-family: var(--font-mono); font-size:1.6rem; font-weight:600; color: var(--text); }
+.tile .l{ font-size:0.74rem; color: var(--text-tertiary); margin-top:4px; }
+.tile.warn .n{ color: #f0b429; }
+
+h2{ font-size:0.85rem; color: var(--text-secondary); margin: 26px 0 10px; text-transform:uppercase; letter-spacing:.06em; }
+table{ width:100%; border-collapse:collapse; font-size:0.82rem; }
+th, td{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--border-soft); }
+th{ color: var(--text-tertiary); font-weight:500; font-size:0.72rem; text-transform:uppercase; letter-spacing:.04em; }
+td{ font-family: var(--font-mono); }
+.bar-wrap{ display:flex; align-items:center; gap:8px; }
+.bar{ height:6px; border-radius:3px; background: var(--accent); }
+.bar-track{ flex:1; background: var(--surface-3); border-radius:3px; overflow:hidden; }
+.meta{ font-size:0.72rem; color: var(--text-tertiary); margin-top:18px; font-family: var(--font-mono); }
+.note{ font-size:0.76rem; color: var(--text-tertiary); margin-top:6px; }
+</style>
+</head>
+<body>
+
+<div class="topline">
+  <span>rino admin</span>
+  <a href="index.html">← rino.tr</a>
+</div>
+
+<div class="card" id="loginCard">
+  <h1>Yönetici girişi</h1>
+  <p class="sub">WattTrack kullanım istatistiklerini görmek için giriş yap.</p>
+  <form id="loginForm">
+    <label for="email">E-posta</label>
+    <input type="email" id="email" autocomplete="username" required>
+    <label for="password">Şifre</label>
+    <input type="password" id="password" autocomplete="current-password" required>
+    <button type="submit" class="btn" id="loginBtn">Giriş yap</button>
+    <p class="err" id="loginErr"></p>
+  </form>
+</div>
+
+<div class="card hidden" id="dashCard">
+  <div class="dash-head">
+    <div>
+      <h1>WattTrack — kullanım istatistikleri</h1>
+      <p class="sub">Anonim sayaç · kişisel veri veya şarj/harcama kaydı içermez.</p>
+    </div>
+    <button class="btn-ghost" id="logoutBtn">Çıkış yap</button>
+  </div>
+
+  <div class="tiles" id="tiles">
+    <div class="tile"><div class="n">—</div><div class="l">Toplam kurulum</div></div>
+    <div class="tile"><div class="n">—</div><div class="l">Aktif · son 7 gün</div></div>
+    <div class="tile"><div class="n">—</div><div class="l">Aktif · son 30 gün</div></div>
+    <div class="tile"><div class="n">—</div><div class="l">Tarayıcıdan bakan (kurmayan)</div></div>
+    <div class="tile warn"><div class="n">—</div><div class="l">30g+ sessiz (tahmini terk)</div></div>
+  </div>
+  <p class="note">"30g+ sessiz" gerçek bir silme sinyali değildir — tarayıcılar kaldırma bildirmez; yalnızca 30 gündür açılmamış kurulumların yaklaşık sayısıdır.</p>
+
+  <h2>Son 14 gün</h2>
+  <table>
+    <thead><tr><th>Gün</th><th>Yeni kurulum</th><th>Aktif</th></tr></thead>
+    <tbody id="dailyBody"><tr><td colspan="3">Yükleniyor…</td></tr></tbody>
+  </table>
+
+  <p class="meta" id="lastUpdated"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  var SUPABASE_URL = 'https://YOUR-PROJECT-REF.supabase.co';
+  var SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+
+  var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  var loginCard = document.getElementById('loginCard');
+  var dashCard = document.getElementById('dashCard');
+  var loginForm = document.getElementById('loginForm');
+  var loginErr = document.getElementById('loginErr');
+  var loginBtn = document.getElementById('loginBtn');
+  var logoutBtn = document.getElementById('logoutBtn');
+
+  function showErr(msg) {
+    loginErr.textContent = msg;
+    loginErr.classList.add('show');
+  }
+
+  function fmt(n) {
+    if (n === null || n === undefined) return '—';
+    return Number(n).toLocaleString('tr-TR');
+  }
+
+  async function loadStats() {
+    var tiles = document.querySelectorAll('#tiles .n');
+    var dailyBody = document.getElementById('dailyBody');
+    var lastUpdated = document.getElementById('lastUpdated');
+
+    var [summaryRes, churnRes, dailyRes] = await Promise.all([
+      client.from('wt_admin_summary').select('*').maybeSingle(),
+      client.from('wt_admin_churn').select('*').maybeSingle(),
+      client.from('wt_admin_daily').select('*').order('day', { ascending: false }).limit(14)
+    ]);
+
+    if (summaryRes.error || churnRes.error || dailyRes.error) {
+      dailyBody.innerHTML = '<tr><td colspan="3">Veri okunamadı — yetkin olmayabilir ya da Supabase kurulumu eksik. (' +
+        ((summaryRes.error || churnRes.error || dailyRes.error).message) + ')</td></tr>';
+      return;
+    }
+
+    var s = summaryRes.data || {};
+    var c = churnRes.data || {};
+    tiles[0].textContent = fmt(s.total_installs);
+    tiles[1].textContent = fmt(s.active_7d);
+    tiles[2].textContent = fmt(s.active_30d);
+    tiles[3].textContent = fmt(s.total_viewers);
+    tiles[4].textContent = fmt(c.inactive_30d);
+
+    var rows = dailyRes.data || [];
+    var maxActive = rows.reduce(function (m, r) { return Math.max(m, r.active || 0); }, 1);
+    dailyBody.innerHTML = rows.length ? rows.map(function (r) {
+      var pct = Math.round(((r.active || 0) / maxActive) * 100);
+      return '<tr><td>' + r.day + '</td><td>' + fmt(r.installs) + '</td>' +
+        '<td><div class="bar-wrap"><span>' + fmt(r.active) + '</span>' +
+        '<div class="bar-track"><div class="bar" style="width:' + pct + '%"></div></div></div></td></tr>';
+    }).join('') : '<tr><td colspan="3">Henüz veri yok</td></tr>';
+
+    lastUpdated.textContent = 'Son güncelleme: ' + new Date().toLocaleString('tr-TR');
+  }
+
+  function showDash() {
+    loginCard.classList.add('hidden');
+    dashCard.classList.remove('hidden');
+    loadStats();
+  }
+
+  function showLogin() {
+    dashCard.classList.add('hidden');
+    loginCard.classList.remove('hidden');
+  }
+
+  loginForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    loginErr.classList.remove('show');
+    loginBtn.disabled = true;
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    var { error } = await client.auth.signInWithPassword({ email: email, password: password });
+    loginBtn.disabled = false;
+    if (error) { showErr('Giriş başarısız: ' + error.message); return; }
+    showDash();
+  });
+
+  logoutBtn.addEventListener('click', async function () {
+    await client.auth.signOut();
+    showLogin();
+  });
+
+  client.auth.getSession().then(function (res) {
+    if (res.data && res.data.session) showDash(); else showLogin();
+  });
+})();
+</script>
+</body>
+</html>
