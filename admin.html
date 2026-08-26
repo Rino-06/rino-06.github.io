@@ -151,6 +151,12 @@ h2{ font-size:.8rem; color:var(--text-secondary); text-transform:uppercase; lett
 .ret-lbl{ font-size:.72rem; color:var(--text-tertiary); margin-top:3px; }
 .ret-n{ font-size:.68rem; color:var(--text-tertiary); font-family:var(--font-mono); margin-top:2px; }
 
+.warnbar{
+  background:var(--surface-2); border:1px solid var(--c3); border-radius:var(--radius);
+  padding:11px 14px; margin-bottom:14px; font-size:.8rem; color:var(--text-secondary);
+}
+.warnbar b{ color:var(--c3); }
+.warnbar code{ font-family:var(--font-mono); font-size:.75rem; color:var(--text-tertiary); }
 .note{ font-size:.75rem; color:var(--text-tertiary); margin-top:12px; }
 .empty{ color:var(--text-tertiary); font-size:.82rem; padding:16px 0; text-align:center; }
 .meta{ font-size:.72rem; color:var(--text-tertiary); font-family:var(--font-mono); text-align:center; margin-top:20px; }
@@ -198,6 +204,7 @@ h2{ font-size:.8rem; color:var(--text-secondary); text-transform:uppercase; lett
           <button class="btn-ghost" id="logoutBtn">Çıkış</button>
         </div>
       </div>
+      <div class="warnbar hidden" id="warn"></div>
       <div class="tiles" id="tiles"></div>
     </div>
 
@@ -543,14 +550,25 @@ h2{ font-size:.8rem; color:var(--text-secondary); text-transform:uppercase; lett
       client.from('wt_admin_weekday').select('*')
     ];
     var res = await Promise.all(q);
-    var bad = res.find(function (r) { return r.error; });
-    if (bad) {
-      $('tiles').innerHTML = '<p class="empty">Veri okunamadı: ' + esc(bad.error.message) + '</p>';
-      return;
+
+    // Sorgular BAĞIMSIZ değerlendiriliyor: bir görünüm eksikse (henüz
+    // oluşturulmamış, adı değişmiş) yalnızca o bölüm boş kalsın — eskiden
+    // ilk hata tüm paneli boşaltıyordu.
+    function ok(i) { return res[i].error ? null : res[i].data; }
+    var problems = res.filter(function (r) { return r.error; })
+                      .map(function (r) { return r.error.message; });
+    var warn = $('warn');
+    if (problems.length) {
+      warn.innerHTML = '<b>' + problems.length + ' bölüm okunamadı.</b> ' +
+        'Veritabanı görünümleri eksik olabilir — <code>migration-02.sql</code> ' +
+        'çalıştırıldı mı? <br><code>' + esc(problems.join(' · ')) + '</code>';
+      warn.classList.remove('hidden');
+    } else {
+      warn.classList.add('hidden');
     }
 
-    var s = res[0].data || {}, ch = res[1].data || {}, ret = res[6].data || {};
-    var daily = (res[2].data || []).slice().reverse();
+    var s = ok(0) || {}, ch = ok(1) || {}, ret = ok(6) || {};
+    var daily = (ok(2) || []).slice().reverse();
     state.daily = daily;
 
     /* --- kutucuklar --- */
@@ -567,7 +585,7 @@ h2{ font-size:.8rem; color:var(--text-secondary); text-transform:uppercase; lett
     drawAll();
 
     /* --- ülkeler --- */
-    rankList($('countries'), (res[3].data || []).map(function (r) {
+    rankList($('countries'), (ok(3) || []).map(function (r) {
       return {label: countryName(r.country), flag: countryFlag(r.country), value: r.devices};
     }), '--c1');
 
@@ -590,17 +608,17 @@ h2{ font-size:.8rem; color:var(--text-secondary); text-transform:uppercase; lett
 
     /* --- kurulum durumu / sürümler --- */
     var modeAd = {standalone: 'Uygulama olarak', 'minimal-ui': 'Uygulama (minimal)', browser: 'Tarayıcıdan', '?': 'Bilinmiyor'};
-    rankList($('modes'), (res[5].data || []).map(function (r) {
+    rankList($('modes'), (ok(5) || []).map(function (r) {
       return {label: modeAd[r.display_mode] || r.display_mode, value: r.devices};
     }), '--c2');
 
-    rankList($('versions'), (res[4].data || []).map(function (r) {
+    rankList($('versions'), (ok(4) || []).map(function (r) {
       return {label: r.app_version, value: r.devices};
     }), '--c3');
 
     /* --- saat / gün --- */
     var byHour = {};
-    (res[7].data || []).forEach(function (r) { byHour[r.hour] = r.events; });
+    (ok(7) || []).forEach(function (r) { byHour[r.hour] = r.events; });
     var hours = [];
     for (var h = 0; h < 24; h++) {
       hours.push({label: String(h), full: h + ':00', value: byHour[h] || 0, tick: h % 6 === 0});
@@ -609,7 +627,7 @@ h2{ font-size:.8rem; color:var(--text-secondary); text-transform:uppercase; lett
 
     var dayAd = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
     var byDow = {};
-    (res[8].data || []).forEach(function (r) { byDow[r.dow] = r.events; });
+    (ok(8) || []).forEach(function (r) { byDow[r.dow] = r.events; });
     var dows = dayAd.map(function (d, i) {
       return {label: d, value: byDow[i + 1] || 0, tick: true};
     });
