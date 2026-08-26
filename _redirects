@@ -1,2 +1,6 @@
-/WattTrack  /WattTrack/  301
+# DİKKAT: buraya `/WattTrack  /WattTrack/  301` EKLEME. Netlify kuralları
+# eşleştirirken sondaki eğik çizgiyi yok sayıyor, o yüzden böyle bir kural
+# `/WattTrack/` isteğinin KENDİSİYLE de eşleşir ve sayfayı kendine
+# yönlendirip ERR_TOO_MANY_REDIRECTS'e sokar. Eğik çizgisiz adres zaten
+# aşağıdaki kuralla karşılanıyor (splat boş dizeye düşer).
 /WattTrack/*  https://rinowatttrack.netlify.app/:splat  200
