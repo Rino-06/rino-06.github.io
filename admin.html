@@ -18,219 +18,655 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg: #060911; --surface-1: #0d1520; --surface-2: #101b29; --surface-3: #16233a;
-  --border: #1c2c40; --border-soft: #131f2e; --text: #eef4fa; --text-secondary: #8497ad;
-  --text-tertiary: #4a5b70; --accent: #5fd4ec; --accent-deep: #2f8fc9;
-  --accent-soft: rgba(95, 212, 236, 0.12); --live: #4ade80; --bad: #f87171;
-  --field-bg: #0a1119; --font-sans: 'Geist', 'Inter', sans-serif; --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
-  --radius: 10px; --radius-lg: 14px;
+  --bg:#060911; --surface-1:#0d1520; --surface-2:#101b29; --surface-3:#16233a;
+  --border:#1c2c40; --border-soft:#131f2e; --text:#eef4fa; --text-secondary:#8497ad;
+  --text-tertiary:#4a5b70; --accent:#5fd4ec; --accent-deep:#2f8fc9;
+  --accent-soft:rgba(95,212,236,.12); --live:#4ade80; --bad:#f87171; --field-bg:#0a1119;
+  --c1:#5fd4ec; --c2:#4ade80; --c3:#f0b429;
+  --font-sans:'Geist','Inter',sans-serif; --font-mono:'Geist Mono','JetBrains Mono',monospace;
+  --radius:10px; --radius-lg:14px;
 }
 :root[data-theme="light"]{
-  --bg: #f3f7fa; --surface-1: #ffffff; --surface-2: #eef3f7; --surface-3: #e3ecf2;
-  --border: #d8e2ea; --border-soft: #e6edf2; --text: #0b1520; --text-secondary: #4d6072;
-  --text-tertiary: #8497ad; --accent: #2f8fc9; --accent-deep: #1f7bb3;
-  --accent-soft: rgba(47, 143, 201, 0.1); --live: #16a34a; --bad: #dc2626; --field-bg: #f4f8fb;
+  --bg:#f3f7fa; --surface-1:#fff; --surface-2:#eef3f7; --surface-3:#e3ecf2;
+  --border:#d8e2ea; --border-soft:#e6edf2; --text:#0b1520; --text-secondary:#4d6072;
+  --text-tertiary:#8497ad; --accent:#2f8fc9; --accent-deep:#1f7bb3;
+  --accent-soft:rgba(47,143,201,.1); --live:#16a34a; --bad:#dc2626; --field-bg:#f4f8fb;
+  --c1:#2f8fc9; --c2:#16a34a; --c3:#b45309;
 }
 *{ margin:0; padding:0; box-sizing:border-box; }
 html,body{ min-height:100%; }
 body{
-  background: var(--bg); color: var(--text); font-family: var(--font-sans);
-  line-height:1.5; -webkit-font-smoothing:antialiased;
-  display:flex; flex-direction:column; align-items:center; padding:40px 16px 80px;
+  background:var(--bg); color:var(--text); font-family:var(--font-sans);
+  line-height:1.5; -webkit-font-smoothing:antialiased; padding:28px 16px 72px;
+  transition:background-color .2s ease, color .2s ease;
 }
-a{ color: var(--accent); }
-.topline{
-  width:100%; max-width:720px; display:flex; align-items:center; justify-content:space-between;
-  margin-bottom:28px; font-family: var(--font-mono); font-size:0.8rem; color: var(--text-tertiary);
-}
-.topline a{ color: var(--text-tertiary); text-decoration:none; }
-.topline a:hover{ color: var(--text); }
-.card{
-  width:100%; max-width:720px; background: var(--surface-1); border:1px solid var(--border);
-  border-radius: var(--radius-lg); padding:28px;
-}
-h1{ font-size:1.15rem; margin-bottom:4px; }
-.sub{ color: var(--text-secondary); font-size:0.85rem; margin-bottom:22px; }
-label{ display:block; font-size:0.78rem; color: var(--text-secondary); margin:14px 0 6px; }
-input[type="email"], input[type="password"]{
-  width:100%; padding:10px 12px; background: var(--field-bg); border:1px solid var(--border);
-  border-radius: var(--radius); color: var(--text); font:inherit; font-size:0.9rem;
-}
-input:focus{ outline:none; border-color: var(--accent); }
+a{ color:var(--accent); }
 button{ font:inherit; cursor:pointer; }
+.wrap{ width:100%; max-width:1080px; margin:0 auto; }
+.topline{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin-bottom:22px; font-family:var(--font-mono); font-size:.8rem; color:var(--text-tertiary);
+}
+.topline a{ color:var(--text-tertiary); text-decoration:none; }
+.topline a:hover{ color:var(--text); }
+.topline-actions{ display:flex; align-items:center; gap:8px; }
+.icon-btn{
+  display:flex; align-items:center; justify-content:center; width:34px; height:34px;
+  border:1px solid var(--border); border-radius:var(--radius); background:none;
+  color:var(--text-tertiary); transition:.15s ease;
+}
+.icon-btn:hover{ background:var(--surface-2); color:var(--text); border-color:var(--accent-deep); }
+.icon-btn svg{ width:17px; height:17px; }
+:root[data-theme="light"] .theme-icon-moon{ display:none; }
+:root:not([data-theme="light"]) .theme-icon-sun{ display:none; }
+
+.card{
+  background:var(--surface-1); border:1px solid var(--border);
+  border-radius:var(--radius-lg); padding:24px; margin-bottom:16px;
+}
+.card.narrow{ max-width:440px; margin:60px auto 0; }
+h1{ font-size:1.1rem; margin-bottom:4px; }
+.sub{ color:var(--text-secondary); font-size:.84rem; }
+
+/* ---------- login ---------- */
+label{ display:block; font-size:.78rem; color:var(--text-secondary); margin:14px 0 6px; }
+input[type=email],input[type=password]{
+  width:100%; padding:10px 12px; background:var(--field-bg); border:1px solid var(--border);
+  border-radius:var(--radius); color:var(--text); font:inherit; font-size:.9rem;
+}
+input:focus{ outline:none; border-color:var(--accent); }
 .btn{
-  margin-top:20px; width:100%; padding:11px 14px; border-radius: var(--radius); border:1px solid var(--accent-deep);
-  background: var(--accent-soft); color: var(--accent); font-weight:600; font-size:0.9rem; transition: background .15s ease;
+  margin-top:20px; width:100%; padding:11px 14px; border-radius:var(--radius);
+  border:1px solid var(--accent-deep); background:var(--accent-soft); color:var(--accent);
+  font-weight:600; font-size:.9rem; transition:background .15s ease;
 }
-.btn:hover{ background: rgba(95,212,236,0.2); }
-.btn:disabled{ opacity:0.5; cursor:not-allowed; }
+.btn:hover{ background:rgba(95,212,236,.2); }
+.btn:disabled{ opacity:.5; cursor:not-allowed; }
 .btn-ghost{
-  background:none; border:1px solid var(--border); color: var(--text-secondary); font-weight:500;
-  padding:8px 12px; border-radius: var(--radius); font-size:0.8rem;
+  background:none; border:1px solid var(--border); color:var(--text-secondary);
+  font-weight:500; padding:7px 12px; border-radius:var(--radius); font-size:.8rem;
 }
-.btn-ghost:hover{ color: var(--text); border-color: var(--text-tertiary); }
-.err{ margin-top:14px; font-size:0.82rem; color: var(--bad); display:none; }
+.btn-ghost:hover{ color:var(--text); border-color:var(--text-tertiary); }
+.err{ margin-top:14px; font-size:.82rem; color:var(--bad); display:none; }
 .err.show{ display:block; }
 .hidden{ display:none !important; }
 
-.dash-head{ display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:22px; gap:12px; }
-.tiles{ display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:26px; }
-.tile{ background: var(--surface-2); border:1px solid var(--border-soft); border-radius: var(--radius); padding:14px 16px; }
-.tile .n{ font-family: var(--font-mono); font-size:1.6rem; font-weight:600; color: var(--text); }
-.tile .l{ font-size:0.74rem; color: var(--text-tertiary); margin-top:4px; }
-.tile.warn .n{ color: #f0b429; }
+/* ---------- dashboard ---------- */
+.dash-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+.tiles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:10px; }
+.tile{ background:var(--surface-2); border:1px solid var(--border-soft); border-radius:var(--radius); padding:13px 15px; }
+.tile .n{ font-family:var(--font-mono); font-size:1.5rem; font-weight:600; line-height:1.2; }
+.tile .l{ font-size:.73rem; color:var(--text-tertiary); margin-top:3px; }
+.tile .d{ font-size:.7rem; font-family:var(--font-mono); color:var(--live); margin-top:5px; }
+.tile.warn .n{ color:var(--c3); }
 
-h2{ font-size:0.85rem; color: var(--text-secondary); margin: 26px 0 10px; text-transform:uppercase; letter-spacing:.06em; }
-table{ width:100%; border-collapse:collapse; font-size:0.82rem; }
-th, td{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--border-soft); }
-th{ color: var(--text-tertiary); font-weight:500; font-size:0.72rem; text-transform:uppercase; letter-spacing:.04em; }
-td{ font-family: var(--font-mono); }
-.bar-wrap{ display:flex; align-items:center; gap:8px; }
-.bar{ height:6px; border-radius:3px; background: var(--accent); }
-.bar-track{ flex:1; background: var(--surface-3); border-radius:3px; overflow:hidden; }
-.meta{ font-size:0.72rem; color: var(--text-tertiary); margin-top:18px; font-family: var(--font-mono); }
-.note{ font-size:0.76rem; color: var(--text-tertiary); margin-top:6px; }
+h2{ font-size:.8rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px; }
+.h2sub{ font-size:.74rem; color:var(--text-tertiary); }
+.sec-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+
+.chips{ display:flex; gap:5px; }
+.chip{
+  padding:5px 11px; border-radius:99px; border:1px solid var(--border);
+  background:none; color:var(--text-tertiary); font-size:.75rem; font-family:var(--font-mono);
+}
+.chip:hover{ color:var(--text); }
+.chip.on{ background:var(--accent-soft); border-color:var(--accent-deep); color:var(--accent); }
+
+.legend{ display:flex; gap:16px; margin-top:10px; font-size:.75rem; color:var(--text-secondary); }
+.legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; margin-right:6px; }
+
+.chart{ position:relative; }
+.chart svg{ display:block; width:100%; height:auto; overflow:visible; }
+.grid line{ stroke:var(--border-soft); stroke-width:1; }
+.axis text{ fill:var(--text-tertiary); font-size:11px; font-family:var(--font-mono); }
+.s1{ stroke:var(--c1); } .s2{ stroke:var(--c2); } .s3{ stroke:var(--c3); }
+.f1{ fill:var(--c1); } .f2{ fill:var(--c2); } .f3{ fill:var(--c3); }
+.ln{ fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.crosshair{ stroke:var(--text-tertiary); stroke-width:1; stroke-dasharray:3 3; }
+.tip{
+  position:absolute; pointer-events:none; background:var(--surface-3); color:var(--text);
+  border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:.75rem;
+  font-family:var(--font-mono); white-space:nowrap; transform:translate(-50%,-115%);
+  opacity:0; transition:opacity .1s ease; z-index:5;
+}
+.tip.on{ opacity:1; }
+.tip b{ display:block; color:var(--text-secondary); font-weight:500; margin-bottom:4px; }
+.tip s{ text-decoration:none; display:block; }
+
+.cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+.cols .card{ margin-bottom:0; }
+
+.rank{ display:flex; flex-direction:column; gap:9px; }
+.rank-row{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:10px; font-size:.82rem; }
+.rank-name{ display:flex; align-items:center; gap:8px; min-width:0; }
+.rank-name span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rank-flag{ font-size:1.05rem; line-height:1; }
+.rank-track{ height:7px; background:var(--surface-3); border-radius:4px; overflow:hidden; }
+.rank-bar{ height:100%; border-radius:4px; }
+.rank-val{ font-family:var(--font-mono); color:var(--text-secondary); font-size:.78rem; }
+
+.ret{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.ret-item{ text-align:center; background:var(--surface-2); border:1px solid var(--border-soft); border-radius:var(--radius); padding:14px 8px; }
+.ret-pct{ font-family:var(--font-mono); font-size:1.35rem; font-weight:600; color:var(--c1); }
+.ret-lbl{ font-size:.72rem; color:var(--text-tertiary); margin-top:3px; }
+.ret-n{ font-size:.68rem; color:var(--text-tertiary); font-family:var(--font-mono); margin-top:2px; }
+
+.note{ font-size:.75rem; color:var(--text-tertiary); margin-top:12px; }
+.empty{ color:var(--text-tertiary); font-size:.82rem; padding:16px 0; text-align:center; }
+.meta{ font-size:.72rem; color:var(--text-tertiary); font-family:var(--font-mono); text-align:center; margin-top:20px; }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<div class="topline">
-  <span>rino admin</span>
-  <a href="index.html">← rino.tr</a>
-</div>
-
-<div class="card" id="loginCard">
-  <h1>Yönetici girişi</h1>
-  <p class="sub">WattTrack kullanım istatistiklerini görmek için giriş yap.</p>
-  <form id="loginForm">
-    <label for="email">E-posta</label>
-    <input type="email" id="email" autocomplete="username" required>
-    <label for="password">Şifre</label>
-    <input type="password" id="password" autocomplete="current-password" required>
-    <button type="submit" class="btn" id="loginBtn">Giriş yap</button>
-    <p class="err" id="loginErr"></p>
-  </form>
-</div>
-
-<div class="card hidden" id="dashCard">
-  <div class="dash-head">
-    <div>
-      <h1>WattTrack — kullanım istatistikleri</h1>
-      <p class="sub">Anonim sayaç · kişisel veri veya şarj/harcama kaydı içermez.</p>
+  <div class="topline">
+    <span>rino admin</span>
+    <div class="topline-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Açık/koyu mod değiştir" title="Açık/koyu mod">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a href="index.html">← rino.tr</a>
     </div>
-    <button class="btn-ghost" id="logoutBtn">Çıkış yap</button>
   </div>
 
-  <div class="tiles" id="tiles">
-    <div class="tile"><div class="n">—</div><div class="l">Toplam kurulum</div></div>
-    <div class="tile"><div class="n">—</div><div class="l">Aktif · son 7 gün</div></div>
-    <div class="tile"><div class="n">—</div><div class="l">Aktif · son 30 gün</div></div>
-    <div class="tile"><div class="n">—</div><div class="l">Tarayıcıdan bakan (kurmayan)</div></div>
-    <div class="tile warn"><div class="n">—</div><div class="l">30g+ sessiz (tahmini terk)</div></div>
+  <!-- ---------------- login ---------------- -->
+  <div class="card narrow" id="loginCard">
+    <h1>Yönetici girişi</h1>
+    <p class="sub">WattTrack kullanım istatistiklerini görmek için giriş yap.</p>
+    <form id="loginForm">
+      <label for="email">E-posta</label>
+      <input type="email" id="email" autocomplete="username" required>
+      <label for="password">Şifre</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+      <button type="submit" class="btn" id="loginBtn">Giriş yap</button>
+      <p class="err" id="loginErr"></p>
+    </form>
   </div>
-  <p class="note">"30g+ sessiz" gerçek bir silme sinyali değildir — tarayıcılar kaldırma bildirmez; yalnızca 30 gündür açılmamış kurulumların yaklaşık sayısıdır.</p>
 
-  <h2>Son 14 gün</h2>
-  <table>
-    <thead><tr><th>Gün</th><th>Yeni kurulum</th><th>Aktif</th></tr></thead>
-    <tbody id="dailyBody"><tr><td colspan="3">Yükleniyor…</td></tr></tbody>
-  </table>
+  <!-- ---------------- dashboard ---------------- -->
+  <div id="dash" class="hidden">
 
-  <p class="meta" id="lastUpdated"></p>
+    <div class="card">
+      <div class="dash-head">
+        <div>
+          <h1>WattTrack — kullanım istatistikleri</h1>
+          <p class="sub">Anonim sayaç · şarj, harcama veya kişisel veri içermez.</p>
+        </div>
+        <div class="topline-actions">
+          <button class="btn-ghost" id="refreshBtn">Yenile</button>
+          <button class="btn-ghost" id="logoutBtn">Çıkış</button>
+        </div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div>
+          <h2>Zaman çizelgesi</h2>
+          <p class="h2sub" id="trendSub">Günlük aktif cihaz ve yeni kurulum</p>
+        </div>
+        <div class="chips" id="rangeChips">
+          <button class="chip" data-range="7">7g</button>
+          <button class="chip on" data-range="30">30g</button>
+          <button class="chip" data-range="90">90g</button>
+          <button class="chip" data-range="0">Tümü</button>
+        </div>
+      </div>
+      <div class="chart" id="trendChart"></div>
+      <div class="legend">
+        <span><i style="background:var(--c1)"></i>Aktif cihaz</span>
+        <span><i style="background:var(--c2)"></i>Yeni kurulum</span>
+        <span><i style="background:var(--c3)"></i>Tarayıcı ziyareti</span>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <div class="sec-head"><div>
+          <h2>Ülkeler</h2>
+          <p class="h2sub">Cihazın ayarlarındaki ülkeye göre</p>
+        </div></div>
+        <div id="countries"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head"><div>
+          <h2>Kalıcılık</h2>
+          <p class="h2sub">Kurulumdan sonra hâlâ açanların oranı</p>
+        </div></div>
+        <div class="ret" id="retention"></div>
+        <div class="note" id="churnNote"></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <div class="sec-head"><div><h2>Kurulum durumu</h2>
+          <p class="h2sub">Uygulama olarak mı, tarayıcıdan mı</p></div></div>
+        <div id="modes"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head"><div><h2>Sürüm dağılımı</h2>
+          <p class="h2sub">Cihazların son gördüğü sürüm</p></div></div>
+        <div id="versions"></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <div class="sec-head"><div><h2>Günün saatleri</h2>
+          <p class="h2sub">Açılışların saat dağılımı (TSİ)</p></div></div>
+        <div class="chart" id="hourChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head"><div><h2>Haftanın günleri</h2>
+          <p class="h2sub">Açılışların gün dağılımı (TSİ)</p></div></div>
+        <div class="chart" id="weekdayChart"></div>
+      </div>
+    </div>
+
+    <p class="meta" id="lastUpdated"></p>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
+  'use strict';
+
   var SUPABASE_URL = 'https://cjzxorpbwoloxmergjdx.supabase.co';
   var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqenhvcnBid29sb3htZXJnamR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3NjU0NjEsImV4cCI6MjEwMzM0MTQ2MX0.krQ33bhRErVLqfs6ypC_NdFXTtrfefmoojD3MFRrqxM';
 
   var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  var $ = function (id) { return document.getElementById(id); };
 
-  var loginCard = document.getElementById('loginCard');
-  var dashCard = document.getElementById('dashCard');
-  var loginForm = document.getElementById('loginForm');
-  var loginErr = document.getElementById('loginErr');
-  var loginBtn = document.getElementById('loginBtn');
-  var logoutBtn = document.getElementById('logoutBtn');
+  /* ---------------- tema ---------------- */
+  $('themeToggle').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('rino-theme', next); } catch (e) {}
+    if (state.daily) drawAll();   // SVG renkleri CSS değişkeninden gelse de yeniden çiz
+  });
 
-  function showErr(msg) {
-    loginErr.textContent = msg;
-    loginErr.classList.add('show');
+  /* ---------------- yardımcılar ---------------- */
+  var nf = new Intl.NumberFormat('tr-TR');
+  function fmt(n) { return (n === null || n === undefined) ? '—' : nf.format(Number(n)); }
+  function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+
+  // app_version / display_mode gibi alanlar tabloya anon anahtarla YAZILABİLİYOR
+  // (sayacın çalışması için gerekli). Yani buraya gelen metin, uygulamanın
+  // gönderdiği değer değil, herhangi birinin gönderebileceği değerdir —
+  // innerHTML'e kaçışsız konursa kendi panelimde XSS olur.
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  function fmt(n) {
-    if (n === null || n === undefined) return '—';
-    return Number(n).toLocaleString('tr-TR');
+  var regionNames = null;
+  try { regionNames = new Intl.DisplayNames(['tr'], {type: 'region'}); } catch (e) {}
+
+  function countryName(cc) {
+    if (!/^[A-Z]{2}$/.test(cc)) return 'Bilinmiyor';
+    try { return regionNames ? regionNames.of(cc) : cc; } catch (e) { return cc; }
+  }
+  function countryFlag(cc) {
+    if (!/^[A-Z]{2}$/.test(cc)) return '🏳️';
+    return String.fromCodePoint(cc.charCodeAt(0) + 127397, cc.charCodeAt(1) + 127397);
+  }
+  function dayLabel(iso) {
+    var d = new Date(iso + 'T00:00:00');
+    return d.toLocaleDateString('tr-TR', {day: 'numeric', month: 'short'});
+  }
+
+  // Eksen için okunur tam sayı adımları
+  function niceScale(max) {
+    max = Math.max(max, 1);
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw))) || 1;
+    var norm = raw / mag;
+    var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+    step = Math.max(1, Math.round(step));
+    var top = Math.ceil(max / step) * step;
+    var ticks = [];
+    for (var v = 0; v <= top + 1e-9; v += step) ticks.push(v);
+    return {top: top, ticks: ticks};
+  }
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) if (attrs[k] !== null && attrs[k] !== undefined) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  /* ---------------- alan grafiği (zaman çizelgesi) ---------------- */
+  function areaChart(host, rows, series) {
+    host.innerHTML = '';
+    if (!rows.length) { host.innerHTML = '<p class="empty">Henüz veri yok</p>'; return; }
+
+    var W = 860, H = 250, PL = 40, PR = 12, PT = 12, PB = 26;
+    var iw = W - PL - PR, ih = H - PT - PB;
+    var n = rows.length;
+
+    var max = 0;
+    rows.forEach(function (r) {
+      series.forEach(function (s) { max = Math.max(max, Number(r[s.key]) || 0); });
+    });
+    var sc = niceScale(max);
+    var X = function (i) { return n === 1 ? PL + iw / 2 : PL + (i / (n - 1)) * iw; };
+    var Y = function (v) { return PT + ih - (Number(v) || 0) / sc.top * ih; };
+
+    var svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img'});
+
+    // ızgara + y ekseni
+    var g = svgEl('g', {'class': 'grid'});
+    var ax = svgEl('g', {'class': 'axis'});
+    sc.ticks.forEach(function (t) {
+      var y = Y(t);
+      g.appendChild(svgEl('line', {x1: PL, y1: y, x2: W - PR, y2: y}));
+      var tx = svgEl('text', {x: PL - 8, y: y + 4, 'text-anchor': 'end'});
+      tx.textContent = fmt(t);
+      ax.appendChild(tx);
+    });
+    svg.appendChild(g);
+
+    // x ekseni etiketleri (en çok 6 tane)
+    var stepL = Math.max(1, Math.ceil(n / 6));
+    for (var i = 0; i < n; i += stepL) {
+      var t2 = svgEl('text', {x: X(i), y: H - 6, 'text-anchor': 'middle'});
+      t2.textContent = dayLabel(rows[i].day);
+      ax.appendChild(t2);
+    }
+    svg.appendChild(ax);
+
+    // seriler
+    series.forEach(function (s, si) {
+      var line = '', area = '';
+      rows.forEach(function (r, i) {
+        var x = X(i), y = Y(r[s.key]);
+        line += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      });
+      if (s.fill) {
+        area = line + 'L' + X(n - 1).toFixed(1) + ' ' + (PT + ih) + 'L' + X(0).toFixed(1) + ' ' + (PT + ih) + 'Z';
+        svg.appendChild(svgEl('path', {d: area, 'class': 'f' + (si + 1), opacity: .13}));
+      }
+      svg.appendChild(svgEl('path', {d: line, 'class': 'ln s' + (si + 1)}));
+    });
+
+    // imleç + noktalar
+    var hover = svgEl('g', {opacity: 0});
+    var vline = svgEl('line', {y1: PT, y2: PT + ih, 'class': 'crosshair'});
+    hover.appendChild(vline);
+    var dots = series.map(function (s, si) {
+      var c = svgEl('circle', {r: 4, 'class': 'f' + (si + 1)});
+      hover.appendChild(c);
+      return c;
+    });
+    svg.appendChild(hover);
+
+    var hit = svgEl('rect', {x: PL, y: PT, width: iw, height: ih, fill: 'transparent'});
+    svg.appendChild(hit);
+    host.appendChild(svg);
+
+    var tip = document.createElement('div');
+    tip.className = 'tip';
+    host.appendChild(tip);
+
+    function move(e) {
+      var box = svg.getBoundingClientRect();
+      var cx = (e.touches ? e.touches[0].clientX : e.clientX);
+      var vx = (cx - box.left) / box.width * W;
+      var idx = n === 1 ? 0 : Math.round((vx - PL) / iw * (n - 1));
+      idx = Math.max(0, Math.min(n - 1, idx));
+      var r = rows[idx], x = X(idx);
+
+      hover.setAttribute('opacity', 1);
+      vline.setAttribute('x1', x); vline.setAttribute('x2', x);
+      dots.forEach(function (c, si) {
+        c.setAttribute('cx', x); c.setAttribute('cy', Y(r[series[si].key]));
+      });
+
+      tip.innerHTML = '<b>' + dayLabel(r.day) + '</b>' + series.map(function (s) {
+        return '<s>' + s.label + ': ' + fmt(r[s.key]) + '</s>';
+      }).join('');
+      tip.classList.add('on');
+      tip.style.left = (x / W * box.width) + 'px';
+      tip.style.top = (Y(r[series[0].key]) / H * box.height) + 'px';
+    }
+    function leave() { hover.setAttribute('opacity', 0); tip.classList.remove('on'); }
+
+    svg.addEventListener('mousemove', move);
+    svg.addEventListener('mouseleave', leave);
+    svg.addEventListener('touchstart', move, {passive: true});
+    svg.addEventListener('touchmove', move, {passive: true});
+    svg.addEventListener('touchend', leave);
+  }
+
+  /* ---------------- sütun grafiği ---------------- */
+  function columnChart(host, items) {
+    host.innerHTML = '';
+    var total = items.reduce(function (a, b) { return a + b.value; }, 0);
+    if (!total) { host.innerHTML = '<p class="empty">Henüz veri yok</p>'; return; }
+
+    var W = 420, H = 150, PL = 6, PR = 6, PT = 8, PB = 20;
+    var iw = W - PL - PR, ih = H - PT - PB, n = items.length;
+    var max = items.reduce(function (m, i) { return Math.max(m, i.value); }, 1);
+    var slot = iw / n, bw = Math.max(2, slot * 0.62);
+
+    var svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img'});
+    var ax = svgEl('g', {'class': 'axis'});
+
+    items.forEach(function (it, i) {
+      var h = it.value / max * ih;
+      var x = PL + slot * i + (slot - bw) / 2;
+      // <title> çubuğun KENDİ <g>'sinin içinde durmalı: doğrudan <svg>'nin
+      // altına konursa tüm grafiğin erişilebilir adı olur, üstelik her
+      // çubuk için bir tane eklenince hepsi birbirini ezer.
+      var bar = svgEl('g', {});
+      bar.appendChild(svgEl('rect', {
+        x: x, y: PT + ih - h, width: bw, height: Math.max(h, it.value ? 1.5 : 0),
+        rx: 2, 'class': 'f1', opacity: it.value ? .85 : .18
+      }));
+      var title = svgEl('title');
+      title.textContent = (it.full || it.label) + ': ' + fmt(it.value);
+      bar.appendChild(title);
+      svg.appendChild(bar);
+      if (it.tick) {
+        var t = svgEl('text', {x: x + bw / 2, y: H - 6, 'text-anchor': 'middle'});
+        t.textContent = it.label;
+        ax.appendChild(t);
+      }
+    });
+    svg.appendChild(ax);
+    host.appendChild(svg);
+  }
+
+  /* ---------------- sıralı liste (ülke / sürüm / mod) ---------------- */
+  function rankList(host, items, colorVar) {
+    host.innerHTML = '';
+    if (!items.length) { host.innerHTML = '<p class="empty">Henüz veri yok</p>'; return; }
+    var max = items.reduce(function (m, i) { return Math.max(m, i.value); }, 1);
+    var box = document.createElement('div');
+    box.className = 'rank';
+    items.forEach(function (it) {
+      var row = document.createElement('div');
+      row.className = 'rank-row';
+      row.innerHTML =
+        '<div class="rank-name">' +
+          (it.flag ? '<span class="rank-flag">' + esc(it.flag) + '</span>' : '') +
+          '<span>' + esc(it.label) + '</span>' +
+        '</div>' +
+        '<div class="rank-track"><div class="rank-bar" style="width:' +
+          Math.max(3, it.value / max * 100) + '%;background:var(' + (colorVar || '--c1') + ')"></div></div>' +
+        '<div class="rank-val">' + fmt(it.value) + (it.suffix || '') + '</div>';
+      box.appendChild(row);
+    });
+    host.appendChild(box);
+  }
+
+  /* ---------------- veri ---------------- */
+  var state = {daily: null, range: 30};
+
+  function tile(n, label, extra, warn) {
+    return '<div class="tile' + (warn ? ' warn' : '') + '"><div class="n">' + n + '</div>' +
+      '<div class="l">' + label + '</div>' +
+      (extra ? '<div class="d">' + extra + '</div>' : '') + '</div>';
+  }
+
+  function drawAll() {
+    var rows = state.daily || [];
+    var slice = state.range ? rows.slice(-state.range) : rows;
+    areaChart($('trendChart'), slice, [
+      {key: 'active', label: 'Aktif cihaz', fill: true},
+      {key: 'installs', label: 'Yeni kurulum'},
+      {key: 'views', label: 'Tarayıcı ziyareti'}
+    ]);
+    $('trendSub').textContent = slice.length
+      ? dayLabel(slice[0].day) + ' → ' + dayLabel(slice[slice.length - 1].day) + ' · ' + slice.length + ' gün'
+      : 'Günlük aktif cihaz ve yeni kurulum';
   }
 
   async function loadStats() {
-    var tiles = document.querySelectorAll('#tiles .n');
-    var dailyBody = document.getElementById('dailyBody');
-    var lastUpdated = document.getElementById('lastUpdated');
-
-    var [summaryRes, churnRes, dailyRes] = await Promise.all([
+    var q = [
       client.from('wt_admin_summary').select('*').maybeSingle(),
       client.from('wt_admin_churn').select('*').maybeSingle(),
-      client.from('wt_admin_daily').select('*').order('day', { ascending: false }).limit(14)
-    ]);
-
-    if (summaryRes.error || churnRes.error || dailyRes.error) {
-      dailyBody.innerHTML = '<tr><td colspan="3">Veri okunamadı — yetkin olmayabilir ya da Supabase kurulumu eksik. (' +
-        ((summaryRes.error || churnRes.error || dailyRes.error).message) + ')</td></tr>';
+      client.from('wt_admin_daily').select('*').order('day', {ascending: false}).limit(400),
+      client.from('wt_admin_countries').select('*').order('devices', {ascending: false}).limit(30),
+      client.from('wt_admin_versions').select('*').order('devices', {ascending: false}).limit(20),
+      client.from('wt_admin_modes').select('*').order('devices', {ascending: false}),
+      client.from('wt_admin_retention').select('*').maybeSingle(),
+      client.from('wt_admin_hourly').select('*'),
+      client.from('wt_admin_weekday').select('*')
+    ];
+    var res = await Promise.all(q);
+    var bad = res.find(function (r) { return r.error; });
+    if (bad) {
+      $('tiles').innerHTML = '<p class="empty">Veri okunamadı: ' + esc(bad.error.message) + '</p>';
       return;
     }
 
-    var s = summaryRes.data || {};
-    var c = churnRes.data || {};
-    tiles[0].textContent = fmt(s.total_installs);
-    tiles[1].textContent = fmt(s.active_7d);
-    tiles[2].textContent = fmt(s.active_30d);
-    tiles[3].textContent = fmt(s.total_viewers);
-    tiles[4].textContent = fmt(c.inactive_30d);
+    var s = res[0].data || {}, ch = res[1].data || {}, ret = res[6].data || {};
+    var daily = (res[2].data || []).slice().reverse();
+    state.daily = daily;
 
-    var rows = dailyRes.data || [];
-    var maxActive = rows.reduce(function (m, r) { return Math.max(m, r.active || 0); }, 1);
-    dailyBody.innerHTML = rows.length ? rows.map(function (r) {
-      var pct = Math.round(((r.active || 0) / maxActive) * 100);
-      return '<tr><td>' + r.day + '</td><td>' + fmt(r.installs) + '</td>' +
-        '<td><div class="bar-wrap"><span>' + fmt(r.active) + '</span>' +
-        '<div class="bar-track"><div class="bar" style="width:' + pct + '%"></div></div></div></td></tr>';
-    }).join('') : '<tr><td colspan="3">Henüz veri yok</td></tr>';
+    /* --- kutucuklar --- */
+    $('tiles').innerHTML =
+      tile(fmt(s.total_installs), 'Toplam kurulum',
+        s.new_installs_7d ? '+' + fmt(s.new_installs_7d) + ' (7g)' : '') +
+      tile(fmt(s.active_1d), 'Bugün aktif') +
+      tile(fmt(s.active_7d), 'Aktif · 7 gün') +
+      tile(fmt(s.active_30d), 'Aktif · 30 gün') +
+      tile(pct(s.active_1d, s.active_30d) + '%', 'Yapışkanlık (GAK/AAK)') +
+      tile(fmt(s.total_viewers), 'Tarayıcıdan bakan') +
+      tile(fmt(ch.inactive_30d), '30g+ sessiz', '', true);
 
-    lastUpdated.textContent = 'Son güncelleme: ' + new Date().toLocaleString('tr-TR');
+    drawAll();
+
+    /* --- ülkeler --- */
+    rankList($('countries'), (res[3].data || []).map(function (r) {
+      return {label: countryName(r.country), flag: countryFlag(r.country), value: r.devices};
+    }), '--c1');
+
+    /* --- kalıcılık --- */
+    var rets = [
+      {lbl: '1 gün sonra', c: ret.cohort_d1, r: ret.ret_d1},
+      {lbl: '7 gün sonra', c: ret.cohort_d7, r: ret.ret_d7},
+      {lbl: '30 gün sonra', c: ret.cohort_d30, r: ret.ret_d30}
+    ];
+    $('retention').innerHTML = rets.map(function (x) {
+      return '<div class="ret-item"><div class="ret-pct">' +
+        (x.c ? pct(x.r, x.c) + '%' : '—') + '</div>' +
+        '<div class="ret-lbl">' + x.lbl + '</div>' +
+        '<div class="ret-n">' + fmt(x.r || 0) + '/' + fmt(x.c || 0) + '</div></div>';
+    }).join('');
+    $('churnNote').textContent =
+      fmt(ch.inactive_30d) + ' kurulum 30 gündür, ' + fmt(ch.inactive_60d) +
+      ' tanesi 60 gündür hiç açılmadı. Tarayıcılar uygulamanın silindiğini bildirmez — ' +
+      'bu sayı gerçek silme değil, sessizliğin ölçüsüdür.';
+
+    /* --- kurulum durumu / sürümler --- */
+    var modeAd = {standalone: 'Uygulama olarak', 'minimal-ui': 'Uygulama (minimal)', browser: 'Tarayıcıdan', '?': 'Bilinmiyor'};
+    rankList($('modes'), (res[5].data || []).map(function (r) {
+      return {label: modeAd[r.display_mode] || r.display_mode, value: r.devices};
+    }), '--c2');
+
+    rankList($('versions'), (res[4].data || []).map(function (r) {
+      return {label: r.app_version, value: r.devices};
+    }), '--c3');
+
+    /* --- saat / gün --- */
+    var byHour = {};
+    (res[7].data || []).forEach(function (r) { byHour[r.hour] = r.events; });
+    var hours = [];
+    for (var h = 0; h < 24; h++) {
+      hours.push({label: String(h), full: h + ':00', value: byHour[h] || 0, tick: h % 6 === 0});
+    }
+    columnChart($('hourChart'), hours);
+
+    var dayAd = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+    var byDow = {};
+    (res[8].data || []).forEach(function (r) { byDow[r.dow] = r.events; });
+    var dows = dayAd.map(function (d, i) {
+      return {label: d, value: byDow[i + 1] || 0, tick: true};
+    });
+    columnChart($('weekdayChart'), dows);
+
+    $('lastUpdated').textContent = 'Son güncelleme: ' + new Date().toLocaleString('tr-TR') +
+      ' · ' + fmt(s.total_events) + ' olay kaydı';
   }
 
+  /* ---------------- aralık seçici ---------------- */
+  $('rangeChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    state.range = Number(b.dataset.range);
+    [].forEach.call(this.querySelectorAll('.chip'), function (c) { c.classList.toggle('on', c === b); });
+    drawAll();
+  });
+
+  /* ---------------- oturum ---------------- */
   function showDash() {
-    loginCard.classList.add('hidden');
-    dashCard.classList.remove('hidden');
+    $('loginCard').classList.add('hidden');
+    $('dash').classList.remove('hidden');
     loadStats();
   }
-
   function showLogin() {
-    dashCard.classList.add('hidden');
-    loginCard.classList.remove('hidden');
+    $('dash').classList.add('hidden');
+    $('loginCard').classList.remove('hidden');
   }
 
-  loginForm.addEventListener('submit', async function (e) {
+  $('loginForm').addEventListener('submit', async function (e) {
     e.preventDefault();
-    loginErr.classList.remove('show');
-    loginBtn.disabled = true;
-    var email = document.getElementById('email').value.trim();
-    var password = document.getElementById('password').value;
-    var { error } = await client.auth.signInWithPassword({ email: email, password: password });
-    loginBtn.disabled = false;
-    if (error) { showErr('Giriş başarısız: ' + error.message); return; }
+    var err = $('loginErr'), btn = $('loginBtn');
+    err.classList.remove('show');
+    btn.disabled = true;
+    var r = await client.auth.signInWithPassword({
+      email: $('email').value.trim(),
+      password: $('password').value
+    });
+    btn.disabled = false;
+    if (r.error) {
+      err.textContent = 'Giriş başarısız: ' + r.error.message;
+      err.classList.add('show');
+      return;
+    }
     showDash();
   });
 
-  logoutBtn.addEventListener('click', async function () {
+  $('logoutBtn').addEventListener('click', async function () {
     await client.auth.signOut();
     showLogin();
   });
+  $('refreshBtn').addEventListener('click', function () { loadStats(); });
 
-  client.auth.getSession().then(function (res) {
-    if (res.data && res.data.session) showDash(); else showLogin();
+  window.addEventListener('resize', function () { if (state.daily) drawAll(); });
+
+  client.auth.getSession().then(function (r) {
+    if (r.data && r.data.session) showDash(); else showLogin();
   });
 })();
 </script>
