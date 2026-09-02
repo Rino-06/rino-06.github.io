@@ -1,1 +1,10 @@
-
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "tr.rino.twa",
+    "sha256_cert_fingerprints": [
+      "44:41:CD:53:82:86:10:DF:46:0B:6D:B0:09:35:24:FB:CF:3F:9F:49:2D:02:3A:35:1C:14:C5:25:06:A9:2E:E9"
+    ]
+  }
+}]
